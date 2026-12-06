@@ -5,13 +5,37 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<meta http-equiv="Content-Security-Policy"
+	<meta http-equiv="Content-Security-Policy"
 	content="
 	default-src 'self';
-	script-src 'self';
-	style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
-	font-src 'self' https://cdnjs.cloudflare.com;
-	img-src 'self' data: https:;
+	
+	script-src 'self'
+	https://cdn.jsdelivr.net
+	https://cdnjs.cloudflare.com;
+	
+	style-src 'self'
+	'unsafe-inline'
+	https://cdnjs.cloudflare.com
+	https://unpkg.com;
+	
+	font-src 'self'
+	https://cdnjs.cloudflare.com
+	https://unpkg.com;
+	
+	img-src 'self'
+	data:
+	https:
+	https://logospng.org;
+	
+	connect-src 'self'
+	https://api.emailjs.com;
+	
+	frame-src
+	https://www.youtube.com
+	https://www.youtube-nocookie.com;
+	
 	object-src 'none';
+	
 	frame-ancestors 'none';
 	">
     <title>Developer Portfolio | ACWA</title>
