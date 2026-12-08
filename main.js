@@ -1,14 +1,10 @@
-var typed = new Typed(".typewriter-text ", {
+const typed = new Typed(".typewriter-text", {
   strings: [
     " ",
     "Web Developer",
-
     "Designer",
-
     "Network Developer",
-
     "Programmer",
-
     "Electronic builder",
   ],
   typeSpeed: 100,
@@ -16,18 +12,17 @@ var typed = new Typed(".typewriter-text ", {
   loop: true,
 });
 
-let menuIcon = document.querySelector('#menu-icons');
-let navbar = document.querySelector('.navbar');
-
-let section = document.querySelectorAll('section[id]');
-let navLinks = document.querySelectorAll('.header nav a');
+const menuIcon = document.querySelector("#menu-icons");
+const navbar = document.querySelector(".navbar");
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".header nav a");
 
 window.onscroll = () => {
-  section.forEach((sec) => {
+  sections.forEach((section) => {
     const top = window.scrollY;
-    const offset = sec.offsetTop - 150;
-    const height = sec.offsetHeight;
-    const id = sec.getAttribute("id");
+    const offset = section.offsetTop - 150;
+    const height = section.offsetHeight;
+    const id = section.getAttribute("id");
 
     if (top >= offset && top < offset + height) {
       navLinks.forEach((link) => link.classList.remove("active"));
@@ -40,20 +35,19 @@ window.onscroll = () => {
   });
 };
 
+menuIcon?.addEventListener("click", () => {
+  menuIcon.classList.toggle("bx-x");
+  navbar?.classList.toggle("active");
+});
 
-menuIcon.onclick = () => {
-    menuIcon.classList.toggle('bx-x');
-    navbar.classList.toggle('active');
-}
-
-// email js
+// EmailJS
 const form = document.getElementById("contact-form");
 
-form.addEventListener("submit", async (event) => {
+form?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const submitButton = form.querySelector('input[type="submit"]');
-  submitButton.disabled = true;
+  if (submitButton) submitButton.disabled = true;
 
   const templateParams = {
     full_name: document.getElementById("full-name").value.trim(),
@@ -68,7 +62,7 @@ form.addEventListener("submit", async (event) => {
       "service_z8xufdb",
       "template_c3w18af",
       templateParams,
-      { publicKey: "Weuz9l4LszWKYNiWu"" }
+      { publicKey: "Weuz9l4LszWKYNiWu" }
     );
 
     alert("Message sent!");
@@ -77,9 +71,6 @@ form.addEventListener("submit", async (event) => {
     console.error("EmailJS send failed:", error);
     alert("Could not send the message. Please try again.");
   } finally {
-    submitButton.disabled = false;
+    if (submitButton) submitButton.disabled = false;
   }
 });
-
-
-
