@@ -1,16 +1,10 @@
 const typed = new Typed(".typewriter-text", {
-  strings: [
-    " ",
-    "Web Developer",
-    "Designer",
-    "Network Developer",
-    "Programmer",
-    "Electronic builder",
-  ],
+  strings: ["Web Developer", "Designer", "Programmer", "Network Engineer", "Webmaster"],
   typeSpeed: 100,
   backSpeed: 60,
   loop: true,
 });
+
 
 const menuIcon = document.querySelector("#menu-icons");
 const navbar = document.querySelector(".navbar");
