@@ -3,7 +3,7 @@ var typed = new Typed(".typewriter-text ", {
     " ",
     "Web Developer",
 
-    "Desinger",
+    "Designer",
 
     "Network Developer",
 
@@ -23,25 +23,63 @@ let section = document.querySelectorAll('.section');
 let navLinks = document.querySelectorAll('.header nav a');
 
 window.onscroll = () => {
-    sections.forEach(sec => {
-        let top = window.scrollY;
-        let offset = window.offsetTop - 150;
-        let height = window.offsetHeight;
-        let id = sec.getAttribute('id');
+  section.forEach((sec) => {
+    const top = window.scrollY;
+    const offset = sec.offsetTop - 150;
+    const height = sec.offsetHeight;
+    const id = sec.getAttribute("id");
 
-        if (top >= offset && top < offset + height){
-            navLinks.forEach(links => {
-                links.classList.remove('active');
-                document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
-                
-            })
-        }
-    })
-}
+    if (top >= offset && top < offset + height) {
+      navLinks.forEach((link) => link.classList.remove("active"));
+
+      const activeLink = document.querySelector(
+        `.header nav a[href="#${id}"]`
+      );
+      activeLink?.classList.add("active");
+    }
+  });
+};
+
 
 menuIcon.onclick = () => {
     menuIcon.classList.toggle('bx-x');
     navbar.classList.toggle('active');
 }
+
+// email js
+const form = document.getElementById("contact-form");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const submitButton = form.querySelector('input[type="submit"]');
+  submitButton.disabled = true;
+
+  const templateParams = {
+    full_name: document.getElementById("full-name").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    subject: document.getElementById("subject").value.trim(),
+    message: document.getElementById("message").value.trim(),
+  };
+
+  try {
+    await emailjs.send(
+      "YOUR_SERVICE_ID",
+      "YOUR_TEMPLATE_ID",
+      templateParams,
+      { publicKey: "YOUR_PUBLIC_KEY" }
+    );
+
+    alert("Message sent!");
+    form.reset();
+  } catch (error) {
+    console.error("EmailJS send failed:", error);
+    alert("Could not send the message. Please try again.");
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
 
 
