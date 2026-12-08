@@ -65,10 +65,10 @@ form.addEventListener("submit", async (event) => {
 
   try {
     await emailjs.send(
-      "YOUR_SERVICE_ID",
-      "YOUR_TEMPLATE_ID",
+      "service_z8xufdb",
+      "template_c3w18af",
       templateParams,
-      { publicKey: "YOUR_PUBLIC_KEY" }
+      { publicKey: "Weuz9l4LszWKYNiWu"" }
     );
 
     alert("Message sent!");
