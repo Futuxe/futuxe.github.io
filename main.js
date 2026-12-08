@@ -19,7 +19,7 @@ var typed = new Typed(".typewriter-text ", {
 let menuIcon = document.querySelector('#menu-icons');
 let navbar = document.querySelector('.navbar');
 
-let section = document.querySelectorAll('.section');
+let section = document.querySelectorAll('section[id]');
 let navLinks = document.querySelectorAll('.header nav a');
 
 window.onscroll = () => {
