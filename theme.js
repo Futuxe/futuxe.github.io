@@ -17,22 +17,90 @@
   let raf = 0;
   let last = 0;
   let cat = null;
+  let petCount = 0;
+  let bubbleTimer = 0;
+  let bounceTimer = 0;
 
-  const CAT_IMAGE = "assets/sakura-cat.svg";
+  const CAT_IMAGE = "/assets/sakura-cat.svg";
+  const CAT_LINES = ["nya~", "purr...", "mrrp?", "purrr ♥", "ok that tickles!"];
+  const HOME_IMAGE = "/assets/homeimg.png";
+  const HOME_IMAGE_SAKURA = "/assets/homeimg2.jpg";
+
+  function spawnHeart() {
+    if (!cat) return;
+    const heart = document.createElement("span");
+    heart.className = "sakura-heart";
+    heart.setAttribute("aria-hidden", "true");
+    heart.textContent = Math.random() < 0.6 ? "♥" : "✿";
+    heart.style.setProperty("--dx", `${((Math.random() - 0.5) * 8).toFixed(2)}rem`);
+    heart.style.setProperty("--rot", `${((Math.random() - 0.5) * 50).toFixed(0)}deg`);
+    heart.style.right = `${0.6 + Math.random() * 4.6}rem`;
+    heart.style.animationDelay = `${(Math.random() * 0.12).toFixed(2)}s`;
+    cat.appendChild(heart);
+    heart.addEventListener("animationend", () => heart.remove());
+    setTimeout(() => heart.remove(), 1500);
+  }
+
+  function petCat() {
+    if (!cat) return;
+    petCount += 1;
+    cat.classList.remove("is-petted");
+    void cat.offsetWidth;
+    cat.classList.add("is-petted", "show-bubble");
+    const bubble = cat.querySelector(".sakura-cat-bubble");
+    if (bubble) {
+      bubble.textContent = CAT_LINES[Math.min(petCount - 1, CAT_LINES.length - 1)];
+    }
+    const hearts = 4 + Math.floor(Math.random() * 3);
+    for (let i = 0; i < hearts; i += 1) spawnHeart();
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => cat.classList.remove("show-bubble"), 1100);
+    clearTimeout(bounceTimer);
+    bounceTimer = setTimeout(() => cat.classList.remove("is-petted"), 620);
+  }
 
   function makeCat() {
     if (cat) return cat;
-    cat = document.createElement("div");
+    cat = document.createElement("button");
+    cat.type = "button";
     cat.className = "sakura-cat";
-    cat.setAttribute("aria-hidden", "true");
+    cat.setAttribute("aria-label", "Pet the Sakura cat");
+    cat.title = "Pet the cat";
     const image = document.createElement("img");
     image.src = CAT_IMAGE;
     image.alt = "";
     image.width = 64;
     image.height = 64;
-    cat.appendChild(image);
+    image.draggable = false;
+    const bubble = document.createElement("span");
+    bubble.className = "sakura-cat-bubble";
+    bubble.setAttribute("aria-hidden", "true");
+    cat.append(image, bubble);
+    cat.addEventListener("click", petCat);
     document.body.appendChild(cat);
     return cat;
+  }
+
+  function syncHomeImage() {
+    const image = document.querySelector(".home-img img");
+    if (!image) return;
+    const on = root.classList.contains("sakura");
+    if (!image.dataset.defaultSrc) image.dataset.defaultSrc = HOME_IMAGE;
+    if (on) {
+      if (image.dataset.sakuraApplied === "1") return;
+      image.dataset.sakuraApplied = "1";
+      image.onerror = () => {
+        image.onerror = null;
+        image.src = image.dataset.defaultSrc || HOME_IMAGE;
+      };
+      image.src = HOME_IMAGE_SAKURA;
+    } else {
+      image.dataset.sakuraApplied = "0";
+      image.onerror = null;
+      if (image.getAttribute("src") !== (image.dataset.defaultSrc || HOME_IMAGE)) {
+        image.src = image.dataset.defaultSrc || HOME_IMAGE;
+      }
+    }
   }
 
   function resizeCanvas() {
@@ -150,12 +218,42 @@
     });
   }
 
+  function syncToolVideos() {
+    const on = root.classList.contains("sakura");
+    document.querySelectorAll(".tool-video video").forEach((video) => {
+      const source = video.querySelector("source");
+      if (!source) return;
+      if (!source.dataset.defaultSrc) source.dataset.defaultSrc = source.getAttribute("src") || "";
+      if (!video.dataset.defaultPoster) video.dataset.defaultPoster = video.getAttribute("poster") || "";
+      if (!video.dataset.defaultLabel) video.dataset.defaultLabel = video.getAttribute("aria-label") || "";
+      const targetSrc = on && source.dataset.sakuraSrc ? source.dataset.sakuraSrc : source.dataset.defaultSrc;
+      const targetPoster = on && video.dataset.sakuraPoster ? video.dataset.sakuraPoster : video.dataset.defaultPoster;
+      const targetLabel = on && video.dataset.sakuraLabel ? video.dataset.sakuraLabel : video.dataset.defaultLabel;
+      if (video.getAttribute("poster") !== targetPoster) video.setAttribute("poster", targetPoster);
+      if (video.getAttribute("aria-label") !== targetLabel) video.setAttribute("aria-label", targetLabel);
+      if (source.getAttribute("src") !== targetSrc) {
+        source.setAttribute("src", targetSrc);
+        video.load();
+        if (reduceMotion.matches) {
+          video.pause();
+        } else {
+          const playPromise = video.play();
+          if (playPromise && playPromise.catch) playPromise.catch(() => {});
+        }
+      }
+    });
+  }
+
   function applyTheme() {
     const on = root.classList.contains("sakura");
     syncToggles();
+    syncHomeImage();
+    syncToolVideos();
     if (on) {
-      if (document.body) makeCat();
-      startPetals();
+      if (document.body) {
+        makeCat();
+        startPetals();
+      }
     } else {
       stopPetals();
     }
@@ -174,12 +272,6 @@
   }
 
   function init() {
-    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
-      button.addEventListener("click", () => {
-        setTheme(!root.classList.contains("sakura"), true);
-      });
-    });
-
     window.addEventListener("storage", (event) => {
       if (event.key === KEY) setTheme(event.newValue === "sakura", false);
     });
@@ -194,6 +286,15 @@
 
     applyTheme();
   }
+
+  /* Delegated immediately so the toggle works even while slow third-party
+     scripts are still blocking DOMContentLoaded. */
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!target || typeof target.closest !== "function") return;
+    if (!target.closest("[data-theme-toggle]")) return;
+    setTheme(!root.classList.contains("sakura"), true);
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
