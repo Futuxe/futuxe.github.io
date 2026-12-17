@@ -720,12 +720,15 @@ img {
   aspect-ratio: 16 / 9;
 }
 
-.tool-video iframe {
+.tool-video iframe,
+.tool-video video {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
   border-radius: 1rem;
+  background: #000;
+  object-fit: cover;
 }
 
 .tool-shot {
