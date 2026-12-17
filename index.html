@@ -46,6 +46,7 @@
     />
 
     <link rel="stylesheet" href="style.css" />
+    <script src="theme.js"></script>
 
     <!-- Font awesome import -->
     <link
@@ -72,8 +73,6 @@
     <header class="header">
       <a href="#" class="logo">ACWA</a>
 
-      <i class="fa-solid fa-bars" id="menu-icons"></i>
-
       <nav class="navbar">
         <a href="#home" class="active">Main Site</a>
         <a href="#skills">Skills</a>
@@ -83,6 +82,31 @@
         <a href="#tools">Tools</a>
         <a href="#contact">Contact</a>
       </nav>
+
+      <div class="header-controls">
+        <button
+          class="theme-toggle"
+          data-theme-toggle
+          type="button"
+          aria-label="Switch to Sakura theme"
+          title="Switch to Sakura theme"
+          aria-pressed="false"
+        >
+          <svg class="theme-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <g fill="currentColor">
+              <ellipse cx="12" cy="5.4" rx="2.5" ry="3.6" />
+              <ellipse cx="12" cy="5.4" rx="2.5" ry="3.6" transform="rotate(72 12 12)" />
+              <ellipse cx="12" cy="5.4" rx="2.5" ry="3.6" transform="rotate(144 12 12)" />
+              <ellipse cx="12" cy="5.4" rx="2.5" ry="3.6" transform="rotate(216 12 12)" />
+              <ellipse cx="12" cy="5.4" rx="2.5" ry="3.6" transform="rotate(288 12 12)" />
+            </g>
+            <circle cx="12" cy="12" r="2.1" fill="#150c13" />
+          </svg>
+          <span class="theme-toggle-label">Sakura</span>
+        </button>
+
+        <i class="fa-solid fa-bars" id="menu-icons"></i>
+      </div>
     </header>
 
     <section class="home" id="home">

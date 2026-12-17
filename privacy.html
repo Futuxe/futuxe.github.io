@@ -42,6 +42,7 @@
       content="Privacy policy for www.acwa.pl, the personal portfolio and tools site of Rjewi (ACWA)."
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="theme.js"></script>
 
     <link
       rel="stylesheet"
@@ -63,7 +64,29 @@
   <body>
     <header class="header">
       <a href="/" class="logo">ACWA</a>
-      <a href="/" class="btn">Back to Home</a>
+      <div class="header-controls">
+        <button
+          class="theme-toggle"
+          data-theme-toggle
+          type="button"
+          aria-label="Switch to Sakura theme"
+          title="Switch to Sakura theme"
+          aria-pressed="false"
+        >
+          <svg class="theme-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <g fill="currentColor">
+              <ellipse cx="12" cy="5.4" rx="2.5" ry="3.6" />
+              <ellipse cx="12" cy="5.4" rx="2.5" ry="3.6" transform="rotate(72 12 12)" />
+              <ellipse cx="12" cy="5.4" rx="2.5" ry="3.6" transform="rotate(144 12 12)" />
+              <ellipse cx="12" cy="5.4" rx="2.5" ry="3.6" transform="rotate(216 12 12)" />
+              <ellipse cx="12" cy="5.4" rx="2.5" ry="3.6" transform="rotate(288 12 12)" />
+            </g>
+            <circle cx="12" cy="12" r="2.1" fill="#150c13" />
+          </svg>
+          <span class="theme-toggle-label">Sakura</span>
+        </button>
+        <a href="/" class="btn">Back to Home</a>
+      </div>
     </header>
 
     <main class="legal-page">
@@ -80,6 +103,16 @@
       <p>
         The portfolio itself has no user accounts, no analytics or tracking
         scripts, no advertising, and sets no cookies of its own.
+      </p>
+
+      <h2>Theme preference</h2>
+      <p>
+        The Crimson / Sakura theme toggle remembers your choice in your
+        browser's local storage under the key <code>acwa-theme</code>, so the
+        site opens in the same theme next time. This value stays on your device
+        and is never sent to a server. The Sakura theme's drifting petals and
+        small cat are drawn locally in your browser and are disabled when your
+        system asks for reduced motion.
       </p>
 
       <h2>Contact form</h2>
