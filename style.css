@@ -86,7 +86,7 @@ html::-webkit-scrollbar-thumb {
 .navbar a {
     color: #fff;
     font-size: 1.5rem;
-    margin: 4rem;
+    margin: 0 2.2rem;
     transition: .5s;
     border-radius: 3px solid transparent;
 }
@@ -591,8 +591,8 @@ img {
 .tools-container {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
-  max-width: 1100px;
+  gap: 2rem;
+  max-width: 1180px;
   margin: 0 auto;
 }
 
@@ -600,10 +600,13 @@ img {
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background: #161616;
   border: 2px solid #ba294d;
   border-radius: 2rem;
-  padding: 2rem;
+  padding: 2.4rem 2rem 2rem;
   text-align: center;
   transition: 0.3s ease;
 }
@@ -613,42 +616,153 @@ img {
   box-shadow: 0 0 25px rgba(186, 41, 77, 0.5);
 }
 
+.tool-tag {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid rgba(186, 41, 77, 0.55);
+  border-radius: 4rem;
+  background: rgba(186, 41, 77, 0.12);
+  color: #ff8aa4;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .tool-card h3 {
   font-size: 2.4rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.tool-card p {
+  color: #e6dde1;
+  font-size: 1.4rem;
+  line-height: 1.6;
+}
+
+.tool-card code {
+  color: #ff8aa4;
+  font-size: 1.3rem;
+}
+
+.tool-features {
+  width: 100%;
+  margin: 1.6rem 0 0.4rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.tool-features li {
+  position: relative;
+  padding: 0.45rem 0 0.45rem 1.9rem;
+  color: #c9bcc2;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.tool-features li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 1.05rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #ba294d;
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  margin: 1.6rem 0 1.4rem;
 }
 
 .tool-install {
   display: inline-block;
-  margin: 1.5rem 0;
-  color: #ba294d;
+  padding: 0.9rem 1.9rem;
+  border: 2px solid #ba294d;
+  border-radius: 4rem;
+  background: #ba294d;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 600;
   text-decoration: none;
+  transition: 0.3s;
 }
 
 .tool-install:hover {
-  color: #ff154c;
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(186, 41, 77, 0.55);
+}
+
+.tool-install.secondary {
+  background: transparent;
+  color: #ff8aa4;
+}
+
+.tool-install.secondary:hover {
+  background: #ba294d;
+  color: #fff;
+}
+
+.tool-video,
+.tool-shot {
+  width: 100%;
+  margin-top: auto;
 }
 
 .tool-video {
-  width: 100%;
   aspect-ratio: 16 / 9;
-  margin-top: 1rem;
 }
 
 .tool-video iframe {
+  display: block;
   width: 100%;
   height: 100%;
   border: 0;
   border-radius: 1rem;
 }
 
-@media (max-width: 800px) {
+.tool-shot {
+  display: block;
+  padding-top: 1.6rem;
+  text-decoration: none;
+}
+
+.tool-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(186, 41, 77, 0.45);
+  border-radius: 1rem;
+  object-fit: cover;
+  transition: 0.3s ease;
+}
+
+.tool-shot:hover img {
+  border-color: #ff154c;
+  box-shadow: 0 0 18px rgba(186, 41, 77, 0.45);
+}
+
+.tool-card .tool-note {
+  margin-top: 1.2rem;
+  color: #9b8a91;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
   .tools-container {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 550px) {
+@media (max-width: 600px) {
   .tools-container {
     grid-template-columns: 1fr;
   }
@@ -864,4 +978,66 @@ footer {
 
 .footer ul li {
     padding: 0;
+}
+
+/* Legal / privacy page */
+.legal-page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 15rem 9% 6rem;
+    min-height: 70vh;
+    font-size: 1.55rem;
+    line-height: 1.75;
+    color: #d8ccd1;
+}
+
+.legal-page h1 {
+    font-size: 4rem;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+    color: #fff;
+}
+
+.legal-page .legal-meta {
+    color: #9b8a91;
+    font-size: 1.25rem;
+    margin-bottom: 3rem;
+}
+
+.legal-page h2 {
+    font-size: 2.3rem;
+    margin: 2.8rem 0 1rem;
+    color: #ff8aa4;
+}
+
+.legal-page p + p {
+    margin-top: 1.2rem;
+}
+
+.legal-page ul {
+    margin: 1rem 0 0 2rem;
+}
+
+.legal-page li {
+    margin: 0.45rem 0;
+}
+
+.legal-page a {
+    color: #ff8aa4;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+.legal-page a:hover {
+    color: #ff154c;
+}
+
+@media (max-width: 600px) {
+    .legal-page {
+        padding: 13rem 6% 5rem;
+    }
+
+    .legal-page h1 {
+        font-size: 3.2rem;
+    }
 }

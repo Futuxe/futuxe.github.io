@@ -34,6 +34,14 @@ menuIcon?.addEventListener("click", () => {
   navbar?.classList.toggle("active");
 });
 
+// Close the mobile menu after choosing a section.
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    navbar?.classList.remove("active");
+    menuIcon?.classList.remove("bx-x");
+  });
+});
+
 // EmailJS
 const form = document.getElementById("contact-form");
 

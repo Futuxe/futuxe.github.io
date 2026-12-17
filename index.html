@@ -15,11 +15,13 @@
 	style-src 'self'
 	'unsafe-inline'
 	https://cdnjs.cloudflare.com
-	https://unpkg.com;
+	https://unpkg.com
+	https://fonts.googleapis.com;
 	
 	font-src 'self'
 	https://cdnjs.cloudflare.com
-	https://unpkg.com;
+	https://unpkg.com
+	https://fonts.gstatic.com;
 	
 	img-src 'self'
 	data:
@@ -38,6 +40,10 @@
 	frame-ancestors 'none';
 	">
     <title>Developer Portfolio | ACWA</title>
+    <meta
+      name="description"
+      content="ACWA (Rjewi) — developer portfolio, projects, and tools including DLL Forge, Wiresniff, and the ACWA Pentest Kit security workbench."
+    />
 
     <link rel="stylesheet" href="style.css" />
 
@@ -73,8 +79,9 @@
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
         <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#tools">Tools</a>
         <a href="#contact">Contact</a>
-		<a href="#projects">Projects</a>
       </nav>
     </header>
 
@@ -92,16 +99,14 @@
         </p>
 
         <div class="social-icons">
-          <a href="https://github.com/Futuxe" target="_blank"><i class="fa-brands fa-github"></i></a>
+          <a href="https://github.com/Futuxe" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
 
-          <a href="https://www.youtube.com/@RjewiVFX" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.youtube.com/@RjewiVFX" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
 
-          <a href="https://www.instagram.com/rjewiq/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-
-          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://www.instagram.com/rjewiq/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
         </div>
 
-        <a href="#" class="btn hire-me">Hire Me</a>
+        <a href="#contact" class="btn hire-me">Hire Me</a>
       </div>
     </section>
 
@@ -146,7 +151,7 @@
           </div>
           <div class="bar">
             <div class="info">
-              <img src="https://logospng.org/download/typescript/typescript-512.png" /></a>
+              <img src="https://logospng.org/download/typescript/typescript-512.png" />
               <span>Type Script</span>
             </div>
           </div>
@@ -399,9 +404,9 @@
 					marker. IF you have any questions or issues contact me <a href="#contact">here</a>
 					
 				</p>
-			</div>	
+          </div>	
 		</div>
-	</div>
+  </div>
 </section>
 <!-- Tools page Starts -->
 <section class="tools" id="tools">
@@ -409,27 +414,42 @@
 
   <div class="tools-container">
     <article class="tool-card">
+      <span class="tool-tag">Windows &middot; v1.2.0</span>
       <h3>DLL FORGE</h3>
       <p>
-       	  Under developement. This is block-based coder that makes DLL's headers and .def compiled 
-		  files (plus straight c++ code) it's meant to support Python developers or other's that don't like makin' 
-		   dynamic link :\/: libliaries. It's easy to understand since it's scratch based block coding.
-		  If you want more blocks youu can always add your own c++ code or open an Issue and type what to add thanks. <3
+        A block-based coder that generates DLL headers and <code>.def</code>
+        files (plus straight C++ code) for developers who don't want to
+        hand-write dynamic link libraries. It is easy to pick up because it
+        works like Scratch. Want more blocks? Add your own C++ code or open an
+        issue and say what to add. &lt;3
       </p>
-
-      <a
-        class="tool-install"
-        href="https://github.com/Futuxe/dllforge/releases/download/v1.2.0/DLLForge-1.2.0-setup.exe"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Install
-      </a>
-
+      <ul class="tool-features">
+        <li>Scratch-style blocks for DLL headers &amp; exports</li>
+        <li>Compiles C++ source and <code>.def</code> files</li>
+        <li>Custom blocks through C++ or feature requests</li>
+      </ul>
+      <div class="tool-actions">
+        <a
+          class="tool-install"
+          href="https://github.com/Futuxe/dllforge/releases/download/v1.2.0/DLLForge-1.2.0-setup.exe"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Install
+        </a>
+        <a
+          class="tool-install secondary"
+          href="https://github.com/Futuxe/dllforge"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Source
+        </a>
+      </div>
       <div class="tool-video">
         <iframe
           src="https://www.youtube.com/embed/2ECIVazzbD4"
-		  sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
           title="Dynamic Link Library Setup demo"
           loading="lazy"
           allowfullscreen
@@ -438,39 +458,89 @@
     </article>
 
     <article class="tool-card">
+      <span class="tool-tag">Windows &middot; v1.0.0</span>
       <h3>Wiresniff</h3>
       <p>
-        Under development. This tool is similar to Wireshark, but made for
-        pentesters. It features pre-installed filters for pentesting as well as
-        custom filters. Beginners can use simulated traffic to test their
-        detection skills. It also has Sakura light and dark themes.
+        A packet analysis tool similar to Wireshark, made for pentesters. It
+        ships with pre-installed filters for pentesting as well as custom
+        filters, and beginners can use simulated traffic to test their
+        detection skills. Includes Sakura light and dark themes.
       </p>
-
-      <a
-        class="tool-install"
-        href="https://github.com/Futuxe/wiresniff/releases/download/v1.0.0/Wiresniff-1.0.0-setup.exe"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Install
-      </a>
+      <ul class="tool-features">
+        <li>Pre-installed pentest filters &amp; custom filters</li>
+        <li>Simulated traffic for detection practice</li>
+        <li>Sakura light and dark themes</li>
+      </ul>
+      <div class="tool-actions">
+        <a
+          class="tool-install"
+          href="https://github.com/Futuxe/wiresniff/releases/download/v1.0.0/Wiresniff-1.0.0-setup.exe"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Install
+        </a>
+        <a
+          class="tool-install secondary"
+          href="https://github.com/Futuxe/wiresniff"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Source
+        </a>
+      </div>
     </article>
 
     <article class="tool-card">
-      <h3>Pentest Kit (All in One)</h3>
+      <span class="tool-tag">Windows &middot; All-in-One</span>
+      <h3>ACWA Pentest Kit</h3>
       <p>
-        Under development. This tool aims to feature many of the pentesting
-        tools you need. More information coming in future updates.
+        A GUI-first security workbench that runs entirely on your own machine.
+        Guided recon, web and TLS posture checks, and an evidence register sit
+        behind a local web UI &mdash; loopback-only, no telemetry, no cloud.
       </p>
-
+      <ul class="tool-features">
+        <li>1,300 guided modules &amp; external tool integrations</li>
+        <li>Live job console, evidence register &amp; CSV/JSON export</li>
+        <li>Shell control, Metasploit exploit lab &amp; HTML reports</li>
+        <li>Offline toolbox, three themes &amp; signed time-limited keys</li>
+      </ul>
+      <div class="tool-actions">
+        <a
+          class="tool-install"
+          href="https://keys.acwa.pl/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get a license
+        </a>
+        <a
+          class="tool-install secondary"
+          href="https://keys.acwa.pl/download"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Download installer
+        </a>
+      </div>
       <a
-        class="tool-install"
-        href="https://github.com/Futuxe/"
+        class="tool-shot"
+        href="https://keys.acwa.pl/"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Open the ACWA Pentest Kit store"
       >
-        Install
+        <img
+          src="assets/pentestkit-dashboard.webp"
+          alt="ACWA Pentest Kit command center with guided modules, findings and live activity"
+          loading="lazy"
+          width="1200"
+          height="900"
+        />
       </a>
+      <p class="tool-note">
+        Authorized security testing only. Time-limited keys, one-PC activation.
+      </p>
     </article>
   </div>
 </section>
@@ -504,29 +574,24 @@
 
     <footer class="footer">
         <div class="social">
-            <a href="#"><i class="bx bxl-linkedin-square"></i></a>
-          <a href="https://github.com/Futuxe" target="_blank"
-            ><i class="bx bxl-github"></i
-          ></a>
-          <a href="https://www.instagram.com/rjewiq/" target="_blank"
-            ><i class="bx bxl-instagram"></i
-          ></a>
-          <a href="https://www.youtube.com/@RjewiVFX" target="_blank"
-            ><i class="bx bxl-youtube"></i
-          ></a>
+          <a href="https://github.com/Futuxe" target="_blank" rel="noopener noreferrer">
+            <i class="bx bxl-github"></i>
+          </a>
+          <a href="https://www.instagram.com/rjewiq/" target="_blank" rel="noopener noreferrer">
+            <i class="bx bxl-instagram"></i>
+          </a>
+          <a href="https://www.youtube.com/@RjewiVFX" target="_blank" rel="noopener noreferrer">
+            <i class="bx bxl-youtube"></i>
+          </a>
 
         </div>
 
         <ul class="list">
-			<nav class="navbar">
-			<!--	<a href="pl/">Switch to Polish</a> <!-- Link do wersji polskiej baby  # rjewi was here 2/5/2025 -->
-			
-            <li>
-                <li><a href="">About Me</a></li>
-                <li><a href="">Services</a></li>
-                <li><a href="">Privacy policy</a></li>
-            </li>
-			</nav>
+          <li><a href="#home">About Me</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
         </ul>
 
         <p class="copyright">
