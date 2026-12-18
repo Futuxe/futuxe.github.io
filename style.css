@@ -243,6 +243,46 @@ img {
     text-decoration: line-through;
 }
 
+.home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.home-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.donate-me {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.navbar a.nav-donate {
+    color: var(--accent);
+    border: .1rem solid var(--accent);
+    border-radius: 3rem;
+    padding: .6rem 1.4rem;
+}
+
+.navbar a.nav-donate:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border-bottom: .1rem solid var(--accent);
+}
+
+@media (max-width: 995px) {
+    .navbar a.nav-donate {
+        margin: 3rem 0;
+        padding: 1rem;
+        border-radius: .5rem;
+        border-bottom: .5rem solid var(--accent);
+    }
+}
+
 .social-icons a {
     display: inline-flex;
     justify-content: center;
