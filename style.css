@@ -659,11 +659,20 @@ img {
 }
 
 /* Tools */
+.tools, .astral-shelf {
+  scroll-margin-top: 9rem;
+}
+
 .tools .heading {
   font-size: 4rem;
   font-weight: 700;
   text-align: center;
   margin-bottom: 4rem;
+}
+
+.tools :focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
 }
 
 .tools-container {
@@ -674,157 +683,194 @@ img {
   margin: 0 auto;
 }
 
-.tool-card {
+.astral-shelf, .tool-card {
   min-width: 0;
-  width: 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   background: var(--surface);
-  border: 2px solid var(--accent);
+  border: 1px solid rgba(var(--text-rgb), .15);
   border-radius: 2rem;
-  padding: 2.4rem 2rem 2rem;
-  text-align: center;
   overflow: hidden;
-  transition: 0.3s ease;
 }
 
-.tool-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 0 25px rgba(var(--accent-rgb), 0.5);
+.astral-shelf {
+  --beam: 84, 229, 255;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  background: radial-gradient(ellipse at 75% 50%, rgba(var(--beam), .08), transparent 55%), #040a12;
+  border-color: rgba(var(--beam), .32);
+}
+
+html.sakura .astral-shelf {
+  --beam: 255, 157, 206;
+  background-color: #100814;
+}
+
+.astral-copy { padding: clamp(2.4rem, 4vw, 6rem); padding-right: 1rem }
+.astral-copy h3 { font-size: clamp(3.6rem, 4vw, 5.6rem); margin: 1rem 0 1.6rem; letter-spacing: -.04em }
+.astral-copy p { font-size: 1.6rem; line-height: 1.65; color: var(--text-soft); max-width: 44ch }
+.astral-shelf .tool-actions { margin: 2.6rem 0 0 }
+.astral-copy .tool-install:first-child {
+  background: rgb(var(--beam));
+  color: #080d15;
+  border-color: transparent;
+}
+.astral-copy .tool-install span { color: inherit; margin-left: .5rem; font-size: 1.7rem }
+.astral-copy .tool-install.secondary { color: rgb(var(--beam)); border-color: rgba(var(--beam), .5) }
+.astral-copy .tool-install:hover { box-shadow: 0 0 20px rgba(var(--beam), .28) }
+.astral-copy .secondary:hover { background: rgba(var(--beam), .1) }
+.astral-copy .tool-tag { color: rgb(var(--beam)); padding: 0; border: 0; background: none }
+
+.astral-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  align-self: stretch;
+  position: relative;
+  min-height: 0;
+  background-image: radial-gradient(rgba(var(--beam), .25) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: center;
+}
+.astral-scene img, .astral-scene canvas {
+  grid-area: 1 / 1;
+  width: min(91%, 41rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin-block: 1.8rem;
+}
+.astral-scene.ready img { visibility: hidden }
+.astral-scene span, .watch {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  bottom: 1.6rem;
+  right: 1.6rem;
+  border-radius: 3rem;
+  padding: .8rem 1.3rem;
+  background: #070911e6;
+  color: #fff;
+  border: 1px solid #ffffff4a;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+.astral-scene span::before {
+  content: "";
+  background: rgb(var(--beam));
+  box-shadow: 0 0 9px rgba(var(--beam), .7);
+  height: .7rem;
+  width: .7rem;
+  border-radius: 50%;
+}
+.astral-scene:focus-visible, .tool-video:focus-visible { outline-offset: -4px }
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 2.2rem 2.2rem;
 }
 
 .tool-tag {
   display: inline-block;
   margin-bottom: 1.2rem;
-  padding: 0.35rem 1rem;
-  border: 1px solid rgba(var(--accent-rgb), 0.55);
-  border-radius: 4rem;
-  background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent-soft);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
 
-.tool-card h3 {
-  font-size: 2.4rem;
-  margin-bottom: 1.2rem;
-}
-
-.tool-card p {
-  color: var(--text-soft);
-  font-size: 1.4rem;
-  line-height: 1.6;
-}
-
-.tool-card code {
-  color: var(--accent-soft);
-  font-size: 1.3rem;
-}
-
-.tool-features {
-  width: 100%;
-  margin: 1.6rem 0 0.4rem;
-  padding: 0;
-  list-style: none;
-  text-align: left;
-}
-
-.tool-features li {
-  position: relative;
-  padding: 0.45rem 0 0.45rem 1.9rem;
-  color: var(--text-muted);
-  font-size: 1.3rem;
-  line-height: 1.5;
-}
-
-.tool-features li::before {
-  content: "";
-  position: absolute;
-  left: 0.2rem;
-  top: 1.05rem;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.tool-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  width: 100%;
-  margin: 1.6rem 0 1.4rem;
-}
-
+.tool-card h3 { font-size: 2.4rem; margin-bottom: 1.2rem }
+.tool-card p { color: var(--text-soft); font-size: 1.45rem; line-height: 1.65 }
+.tool-card code { color: var(--accent-soft); font-size: 1.35rem }
+.tool-card details { width: 100%; margin: 1rem 0 1.6rem }
+.tool-card summary { color: var(--accent-soft); font-weight: 600; font-size: 1.35rem; padding: 1rem 0; cursor: pointer }
+.tool-features { padding-left: 1.6rem; color: var(--text-muted); font-size: 1.35rem; line-height: 1.6 }
+.tool-features li { margin-bottom: .6rem }
+.tool-features li::marker { color: var(--accent-soft) }
+.tool-actions { display: flex; flex-wrap: wrap; gap: 1rem; width: 100%; margin-top: auto }
 .tool-install {
-  display: inline-block;
-  padding: 0.9rem 1.9rem;
-  border: 2px solid var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.4rem;
+  padding: .9rem 1.6rem;
+  border: 1px solid var(--accent);
   border-radius: 4rem;
   background: var(--accent);
-  color: var(--text);
+  color: #fff;
   font-size: 1.4rem;
   font-weight: 600;
-  text-decoration: none;
-  transition: 0.3s;
+  transition: box-shadow .2s, background-color .2s;
 }
-
-.tool-install:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.55);
-}
-
-.tool-install.secondary {
-  background: transparent;
-  color: var(--accent-soft);
-}
-
-.tool-install.secondary:hover {
-  background: var(--accent);
-  color: var(--text);
-}
-
+.tool-install.secondary { background: transparent; color: var(--accent-soft) }
+.tool-install:hover { box-shadow: 0 0 18px rgba(var(--accent-rgb), .35) }
+.tool-install.secondary:hover { background: rgba(var(--accent-rgb), .12) }
 .tool-video {
   flex: none;
-  width: calc(100% + 4rem);
-  margin: auto -2rem -2rem;
+  position: relative;
+  width: calc(100% + 4.4rem);
+  margin: 0 -2.2rem 2.4rem;
   aspect-ratio: 16 / 9;
-  border-top: 1px solid rgba(var(--accent-rgb), 0.25);
+  border-bottom: 1px solid rgba(var(--accent-rgb), .3);
+  background: #07050a;
 }
-
-.tool-video iframe,
 .tool-video video {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  border: 0;
-  border-radius: 0;
-  background: var(--bg);
   object-fit: cover;
+  object-position: top center;
 }
+.watch svg { width: 1.25rem; height: 1.25rem }
+.tool-video:hover .watch, .tool-video:focus-visible .watch { background: var(--accent) }
+.tool-card .tool-note { margin: 1rem 0 0; color: var(--text-muted); font-size: 1.2rem }
 
-.tool-card .tool-note {
-  margin: 1.2rem 0 1rem;
-  color: var(--text-dim);
-  font-size: 1.15rem;
-  line-height: 1.5;
+html:has(.tool-viewer[open]) { overflow: hidden }
+.tool-viewer {
+  margin: auto;
+  width: min(1080px, 94vw);
+  max-height: 94svh;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid rgba(var(--accent-rgb), .65);
+  border-radius: 1.8rem;
+  box-shadow: 0 1rem 8rem #0008;
 }
-
-@media (max-width: 900px) {
-  .tools-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.tool-viewer::backdrop { background: #050308d9; backdrop-filter: blur(7px) }
+.viewer-heading, .viewer-controls { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding: 1.4rem 2rem }
+.viewer-heading h3 { font-size: 2rem }
+.tool-viewer button, .viewer-original {
+  cursor: pointer;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.45rem;
+  padding: 1rem;
+  border-radius: .8rem;
 }
-
-@media (max-width: 600px) {
-  .tools-container {
-    grid-template-columns: 1fr;
-  }
+.tool-viewer button[aria-pressed=true] { color: var(--accent-soft); background: rgba(var(--accent-rgb), .2) }
+.tool-viewer button:hover, .viewer-original:hover { color: var(--accent-soft) }
+.tool-viewer .viewer-close { margin-left: auto; font-size: 2.6rem; line-height: 1; padding: .5rem 1rem }
+.viewer-original { margin-left: auto }
+.viewer-frame { background: #000 }
+.viewer-frame :is(video, img):not([hidden]) { display: block; width: 100%; height: auto; max-height: 68svh; object-fit: contain }
+@media (max-width: 980px) {
+  .tools-container { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 740px) {
+  .astral-shelf { grid-template-columns: minmax(0, 1fr) }
+  .astral-scene { grid-row: 1 }
+  .astral-scene img, .astral-scene canvas { width: min(75%, 31rem) }
+  .astral-copy { padding: 2.6rem }
+  .tools-container { grid-template-columns: minmax(0, 1fr) }
+  .viewer-heading, .viewer-controls { padding: 1rem; gap: .3rem }
+  .tool-viewer button, .viewer-original { font-size: 1.3rem; padding: 1rem .7rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tools * { transition: none }
 }
 
 /* Contact */

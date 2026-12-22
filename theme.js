@@ -234,12 +234,7 @@
       if (source.getAttribute("src") !== targetSrc) {
         source.setAttribute("src", targetSrc);
         video.load();
-        if (reduceMotion.matches) {
-          video.pause();
-        } else {
-          const playPromise = video.play();
-          if (playPromise && playPromise.catch) playPromise.catch(() => {});
-        }
+        video.pause();
       }
     });
   }
@@ -249,6 +244,7 @@
     syncToggles();
     syncHomeImage();
     syncToolVideos();
+    document.dispatchEvent(new Event("acwa-theme-change"));
     if (on) {
       if (document.body) {
         makeCat();

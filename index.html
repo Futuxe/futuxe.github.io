@@ -42,7 +42,7 @@
     <title>Developer Portfolio | ACWA</title>
     <meta
       name="description"
-      content="ACWA (Rjewi) — developer portfolio, projects, and tools including DLL Forge, Wiresniff, and the ACWA Pentest Kit security workbench."
+      content="ACWA (Rjewi) — developer portfolio, projects, and tools including Astral CDI, DLL Forge, Wiresniff, and the ACWA Pentest Kit security workbench."
     />
 
     <link rel="stylesheet" href="style.css" />
@@ -450,21 +450,56 @@
   <h2 class="heading">My <span>Tools</span></h2>
 
   <div class="tools-container">
+    <article class="astral-shelf" id="astral" aria-labelledby="astral-name">
+      <div class="astral-copy">
+        <span class="tool-tag">Windows · Desktop dashboard</span>
+        <h3 id="astral-name">Astral CDI</h3>
+        <p>Switch workspaces, run a focus timer, and watch the sphere respond to your voice. Try the dashboard in your browser or explore the Windows app on GitHub.</p>
+        <div class="tool-actions">
+          <a class="tool-install" href="astral/">Launch demo <span aria-hidden="true">↗</span></a>
+          <a class="tool-install secondary" href="https://github.com/Futuxe/astral-cdi" target="_blank" rel="noopener noreferrer">Source</a>
+        </div>
+      </div>
+      <a class="astral-scene" href="astral/" aria-label="Open the interactive Astral dashboard">
+        <img src="assets/astral-ion.webp" alt="" width="620" height="620" loading="lazy" />
+        <canvas id="astral-core" aria-hidden="true" width="600" height="600"></canvas>
+        <span aria-hidden="true">Live demo</span>
+      </a>
+    </article>
+
     <article class="tool-card">
+      <a class="tool-video" data-preview="dllforge" href="assets/dllforge-cover.mp4" aria-label="Preview DLL FORGE">
+        <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster="assets/dllforge-cover.webp"
+          data-sakura-poster="assets/dllforge-cover-sakura.webp"
+          data-sakura-label="DLL Forge cover video in the Sakura theme: turn blocks into real Windows DLLs"
+          aria-label="DLL Forge cover video: turn blocks into real Windows DLLs"
+        >
+          <source
+            src="assets/dllforge-cover.mp4"
+            data-sakura-src="assets/dllforge-cover-sakura.mp4"
+            type="video/mp4"
+          />
+        </video>
+        <span class="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>Preview</span>
+      </a>
       <span class="tool-tag">Windows &middot; v1.2.0</span>
-      <h3>DLL FORGE</h3>
+      <h3>DLL Forge</h3>
       <p>
-        A block-based coder that generates DLL headers and <code>.def</code>
-        files (plus straight C++ code) for developers who don't want to
-        hand-write dynamic link libraries. It is easy to pick up because it
-        works like Scratch. Want more blocks? Add your own C++ code or open an
-        issue and say what to add. &lt;3
+        Build Windows DLLs with visual blocks. DLL Forge generates C++ source, headers, and <code>.def</code> files, with room for your own C++ blocks.
       </p>
-      <ul class="tool-features">
-        <li>Scratch-style blocks for DLL headers &amp; exports</li>
-        <li>Compiles C++ source and <code>.def</code> files</li>
-        <li>Custom blocks through C++ or feature requests</li>
-      </ul>
+      <details>
+        <summary>Features</summary>
+        <ul class="tool-features">
+          <li>Scratch-style blocks for DLL headers &amp; exports</li>
+          <li>Compiles C++ source and <code>.def</code> files</li>
+          <li>Custom blocks through C++ or feature requests</li>
+        </ul>
+      </details>
       <div class="tool-actions">
         <a
           class="tool-install"
@@ -483,28 +518,28 @@
           Source
         </a>
       </div>
-      <div class="tool-video">
-        <video
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="assets/dllforge-cover.webp"
-          data-sakura-poster="assets/dllforge-cover-sakura.webp"
-          data-sakura-label="DLL Forge cover video in the Sakura theme: turn blocks into real Windows DLLs"
-          aria-label="DLL Forge cover video: turn blocks into real Windows DLLs"
-        >
-          <source
-            src="assets/dllforge-cover.mp4"
-            data-sakura-src="assets/dllforge-cover-sakura.mp4"
-            type="video/mp4"
-          />
-        </video>
-      </div>
     </article>
 
     <article class="tool-card">
+      <a class="tool-video" data-preview="wiresniff" href="assets/wiresniff-cover.mp4" aria-label="Preview Wiresniff">
+        <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster="assets/wiresniff-cover.webp"
+          data-sakura-poster="assets/wiresniff-cover-sakura.webp"
+          data-sakura-label="Wiresniff cover video in the Sakura theme: see what your network is saying"
+          aria-label="Wiresniff cover video: see what your network is saying"
+        >
+          <source
+            src="assets/wiresniff-cover.mp4"
+            data-sakura-src="assets/wiresniff-cover-sakura.mp4"
+            type="video/mp4"
+          />
+        </video>
+        <span class="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>Preview</span>
+      </a>
       <span class="tool-tag">Windows &middot; v1.0.0</span>
       <h3>Wiresniff</h3>
       <p>
@@ -513,11 +548,14 @@
         filters, and beginners can use simulated traffic to test their
         detection skills. Includes Sakura light and dark themes.
       </p>
-      <ul class="tool-features">
-        <li>Pre-installed pentest filters &amp; custom filters</li>
-        <li>Simulated traffic for detection practice</li>
-        <li>Sakura light and dark themes</li>
-      </ul>
+      <details>
+        <summary>Features</summary>
+        <ul class="tool-features">
+          <li>Pre-installed pentest filters &amp; custom filters</li>
+          <li>Simulated traffic for detection practice</li>
+          <li>Sakura light and dark themes</li>
+        </ul>
+      </details>
       <div class="tool-actions">
         <a
           class="tool-install"
@@ -536,28 +574,28 @@
           Source
         </a>
       </div>
-      <div class="tool-video">
-        <video
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="assets/wiresniff-cover.webp"
-          data-sakura-poster="assets/wiresniff-cover-sakura.webp"
-          data-sakura-label="Wiresniff cover video in the Sakura theme: see what your network is saying"
-          aria-label="Wiresniff cover video: see what your network is saying"
-        >
-          <source
-            src="assets/wiresniff-cover.mp4"
-            data-sakura-src="assets/wiresniff-cover-sakura.mp4"
-            type="video/mp4"
-          />
-        </video>
-      </div>
     </article>
 
     <article class="tool-card">
+      <a class="tool-video" data-preview="pentestkit" href="assets/pentestkit-cover.mp4" aria-label="Preview ACWA Pentest Kit">
+        <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster="assets/pentestkit-dashboard.webp"
+          data-sakura-poster="assets/pentestkit-cover-sakura.webp"
+          data-sakura-label="ACWA Pentest Kit cover video in the Sakura theme: recon, audit, and harden in one local workbench"
+          aria-label="ACWA Pentest Kit cover video: recon, audit, and harden in one local workbench"
+        >
+          <source
+            src="assets/pentestkit-cover.mp4"
+            data-sakura-src="assets/pentestkit-cover-sakura.mp4"
+            type="video/mp4"
+          />
+        </video>
+        <span class="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>Preview</span>
+      </a>
       <span class="tool-tag">Windows &middot; All-in-One</span>
       <h3>ACWA Pentest Kit</h3>
       <p>
@@ -565,12 +603,15 @@
         Guided recon, web and TLS posture checks, and an evidence register sit
         behind a local web UI &mdash; loopback-only, no telemetry, no cloud.
       </p>
-      <ul class="tool-features">
-        <li>1,300 guided modules &amp; external tool integrations</li>
-        <li>Live job console, evidence register &amp; CSV/JSON export</li>
-        <li>Shell control, Metasploit exploit lab &amp; HTML reports</li>
-        <li>Offline toolbox, three themes &amp; signed time-limited keys</li>
-      </ul>
+      <details>
+        <summary>Features</summary>
+        <ul class="tool-features">
+          <li>1,300 guided modules &amp; external tool integrations</li>
+          <li>Live job console, evidence register &amp; CSV/JSON export</li>
+          <li>Shell control, Metasploit exploit lab &amp; HTML reports</li>
+          <li>Offline toolbox, three themes &amp; signed time-limited keys</li>
+        </ul>
+      </details>
       <div class="tool-actions">
         <a
           class="tool-install"
@@ -592,27 +633,24 @@
       <p class="tool-note">
         Authorized security testing only. Time-limited keys, one-PC activation.
       </p>
-      <div class="tool-video">
-        <video
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          poster="assets/pentestkit-dashboard.webp"
-          data-sakura-poster="assets/pentestkit-cover-sakura.webp"
-          data-sakura-label="ACWA Pentest Kit cover video in the Sakura theme: recon, audit, and harden in one local workbench"
-          aria-label="ACWA Pentest Kit cover video: recon, audit, and harden in one local workbench"
-        >
-          <source
-            src="assets/pentestkit-cover.mp4"
-            data-sakura-src="assets/pentestkit-cover-sakura.mp4"
-            type="video/mp4"
-          />
-        </video>
-      </div>
     </article>
   </div>
+  <dialog class="tool-viewer" id="tool-viewer" aria-labelledby="viewer-name">
+    <div class="viewer-heading">
+      <h3 id="viewer-name"></h3>
+      <button type="button" class="viewer-close" aria-label="Close preview" autofocus>×</button>
+    </div>
+    <div class="viewer-frame">
+      <video playsinline controls muted preload="none" aria-label="Tool preview"></video>
+      <img alt="" hidden />
+    </div>
+    <div class="viewer-controls">
+      <button type="button" data-media="video" aria-pressed="true">Video</button>
+      <button type="button" data-media="image" aria-pressed="false">Screenshot</button>
+      <a class="viewer-original" target="_blank" rel="noopener noreferrer">Open original ↗</a>
+    </div>
+  </dialog>
+  <script type="module" src="tools.js"></script>
 </section>
 <!-- Tools page Ends -->
 
