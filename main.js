@@ -1,4 +1,4 @@
-const typed = new Typed(".typewriter-text", {
+if (typeof Typed === "function") new Typed(".typewriter-text", {
   strings: ["Web Developer", "Designer", "Programmer", "Network Engineer", "Webmaster"],
   typeSpeed: 100,
   backSpeed: 60,
@@ -30,15 +30,15 @@ window.onscroll = () => {
 };
 
 menuIcon?.addEventListener("click", () => {
-  menuIcon.classList.toggle("bx-x");
-  navbar?.classList.toggle("active");
+  const open = navbar?.classList.toggle("active");
+  menuIcon.setAttribute("aria-expanded", String(Boolean(open)));
 });
 
 // Close the mobile menu after choosing a section.
 navLinks.forEach((link) => {
   link.addEventListener("click", () => {
     navbar?.classList.remove("active");
-    menuIcon?.classList.remove("bx-x");
+    menuIcon?.setAttribute("aria-expanded", "false");
   });
 });
 

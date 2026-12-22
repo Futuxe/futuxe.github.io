@@ -218,32 +218,10 @@
     });
   }
 
-  function syncToolVideos() {
-    const on = root.classList.contains("sakura");
-    document.querySelectorAll(".tool-video video").forEach((video) => {
-      const source = video.querySelector("source");
-      if (!source) return;
-      if (!source.dataset.defaultSrc) source.dataset.defaultSrc = source.getAttribute("src") || "";
-      if (!video.dataset.defaultPoster) video.dataset.defaultPoster = video.getAttribute("poster") || "";
-      if (!video.dataset.defaultLabel) video.dataset.defaultLabel = video.getAttribute("aria-label") || "";
-      const targetSrc = on && source.dataset.sakuraSrc ? source.dataset.sakuraSrc : source.dataset.defaultSrc;
-      const targetPoster = on && video.dataset.sakuraPoster ? video.dataset.sakuraPoster : video.dataset.defaultPoster;
-      const targetLabel = on && video.dataset.sakuraLabel ? video.dataset.sakuraLabel : video.dataset.defaultLabel;
-      if (video.getAttribute("poster") !== targetPoster) video.setAttribute("poster", targetPoster);
-      if (video.getAttribute("aria-label") !== targetLabel) video.setAttribute("aria-label", targetLabel);
-      if (source.getAttribute("src") !== targetSrc) {
-        source.setAttribute("src", targetSrc);
-        video.load();
-        video.pause();
-      }
-    });
-  }
-
   function applyTheme() {
     const on = root.classList.contains("sakura");
     syncToggles();
     syncHomeImage();
-    syncToolVideos();
     document.dispatchEvent(new Event("acwa-theme-change"));
     if (on) {
       if (document.body) {

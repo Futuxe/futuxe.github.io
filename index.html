@@ -45,8 +45,9 @@
       content="ACWA (Rjewi) — developer portfolio, projects, and tools including Astral CDI, DLL Forge, Wiresniff, and the ACWA Pentest Kit security workbench."
     />
 
-    <link rel="stylesheet" href="style.css" />
-    <script src="theme.js"></script>
+    <link rel="stylesheet" href="style.css?v=astral2" />
+    <link rel="stylesheet" href="tool-gallery.v2.css" />
+    <script src="theme.js?v=astral2"></script>
 
     <!-- Font awesome import -->
     <link
@@ -73,7 +74,7 @@
     <header class="header">
       <a href="#" class="logo">ACWA</a>
 
-      <nav class="navbar">
+      <nav class="navbar" id="site-nav">
         <a href="#home" class="active">Main Site</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
@@ -111,7 +112,9 @@
           <span class="theme-toggle-label">Sakura</span>
         </button>
 
-        <i class="fa-solid fa-bars" id="menu-icons"></i>
+        <button id="menu-icons" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
       </div>
     </header>
 
@@ -449,43 +452,33 @@
 <section class="tools" id="tools">
   <h2 class="heading">My <span>Tools</span></h2>
 
-  <div class="tools-container">
-    <article class="astral-shelf" id="astral" aria-labelledby="astral-name">
-      <div class="astral-copy">
-        <span class="tool-tag">Windows · Desktop dashboard</span>
-        <h3 id="astral-name">Astral CDI</h3>
-        <p>Switch workspaces, run a focus timer, and watch the sphere respond to your voice. Try the dashboard in your browser or explore the Windows app on GitHub.</p>
-        <div class="tool-actions">
-          <a class="tool-install" href="astral/">Launch demo <span aria-hidden="true">↗</span></a>
-          <a class="tool-install secondary" href="https://github.com/Futuxe/astral-cdi" target="_blank" rel="noopener noreferrer">Source</a>
-        </div>
-      </div>
-      <a class="astral-scene" href="astral/" aria-label="Open the interactive Astral dashboard">
-        <img src="assets/astral-ion.webp" alt="" width="620" height="620" loading="lazy" />
-        <canvas id="astral-core" aria-hidden="true" width="600" height="600"></canvas>
-        <span aria-hidden="true">Live demo</span>
+  <div class="demo-grid">
+    <article class="demo-card" id="astral">
+      <a class="demo-cover" data-preview="astral" href="assets/astral-cover.mp4" aria-label="Preview Astral CDI">
+        <img src="assets/astral-cover.webp" data-sakura-poster="assets/astral-cover-sakura.webp" width="1280" height="720" style="max-width:100%;height:auto" alt="Astral CDI dashboard" loading="lazy" />
+        <span class="watch"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>Watch demo</span>
       </a>
+      <span class="tool-tag">Windows · Desktop dashboard</span>
+      <h3>Astral CDI</h3>
+      <p>Switch between four workspaces, start a focus timer, and watch the sphere react to your voice. The 18-second demo shows the Ion blue and Sakura themes.</p>
+      <details>
+        <summary>Features</summary>
+        <ul class="tool-features">
+          <li>Tiled and floating dashboard layouts</li>
+          <li>Command palette and session activity</li>
+          <li>Optional push to talk with local audio visualization</li>
+        </ul>
+      </details>
+      <div class="tool-actions">
+        <a class="tool-install" href="assets/astral-cover.mp4" target="_blank" rel="noopener">Open MP4</a>
+        <a class="tool-install secondary" href="https://github.com/Futuxe/astral-cdi" target="_blank" rel="noopener noreferrer">Source</a>
+      </div>
     </article>
 
-    <article class="tool-card">
-      <a class="tool-video" data-preview="dllforge" href="assets/dllforge-cover.mp4" aria-label="Preview DLL FORGE">
-        <video
-          muted
-          loop
-          playsinline
-          preload="none"
-          poster="assets/dllforge-cover.webp"
-          data-sakura-poster="assets/dllforge-cover-sakura.webp"
-          data-sakura-label="DLL Forge cover video in the Sakura theme: turn blocks into real Windows DLLs"
-          aria-label="DLL Forge cover video: turn blocks into real Windows DLLs"
-        >
-          <source
-            src="assets/dllforge-cover.mp4"
-            data-sakura-src="assets/dllforge-cover-sakura.mp4"
-            type="video/mp4"
-          />
-        </video>
-        <span class="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>Preview</span>
+    <article class="demo-card">
+      <a class="demo-cover" data-preview="dllforge" data-sakura-src="assets/dllforge-cover-sakura.mp4" href="assets/dllforge-cover.mp4" aria-label="Preview DLL Forge">
+        <img src="assets/dllforge-cover.webp" data-sakura-poster="assets/dllforge-cover-sakura.webp" width="1280" height="720" style="max-width:100%;height:auto" alt="DLL Forge screenshot" loading="lazy" />
+        <span class="watch"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>Watch demo</span>
       </a>
       <span class="tool-tag">Windows &middot; v1.2.0</span>
       <h3>DLL Forge</h3>
@@ -520,25 +513,10 @@
       </div>
     </article>
 
-    <article class="tool-card">
-      <a class="tool-video" data-preview="wiresniff" href="assets/wiresniff-cover.mp4" aria-label="Preview Wiresniff">
-        <video
-          muted
-          loop
-          playsinline
-          preload="none"
-          poster="assets/wiresniff-cover.webp"
-          data-sakura-poster="assets/wiresniff-cover-sakura.webp"
-          data-sakura-label="Wiresniff cover video in the Sakura theme: see what your network is saying"
-          aria-label="Wiresniff cover video: see what your network is saying"
-        >
-          <source
-            src="assets/wiresniff-cover.mp4"
-            data-sakura-src="assets/wiresniff-cover-sakura.mp4"
-            type="video/mp4"
-          />
-        </video>
-        <span class="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>Preview</span>
+    <article class="demo-card">
+      <a class="demo-cover" data-preview="wiresniff" data-sakura-src="assets/wiresniff-cover-sakura.mp4" href="assets/wiresniff-cover.mp4" aria-label="Preview Wiresniff">
+        <img src="assets/wiresniff-cover.webp" data-sakura-poster="assets/wiresniff-cover-sakura.webp" width="1280" height="720" style="max-width:100%;height:auto" alt="Wiresniff screenshot" loading="lazy" />
+        <span class="watch"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>Watch demo</span>
       </a>
       <span class="tool-tag">Windows &middot; v1.0.0</span>
       <h3>Wiresniff</h3>
@@ -576,25 +554,10 @@
       </div>
     </article>
 
-    <article class="tool-card">
-      <a class="tool-video" data-preview="pentestkit" href="assets/pentestkit-cover.mp4" aria-label="Preview ACWA Pentest Kit">
-        <video
-          muted
-          loop
-          playsinline
-          preload="none"
-          poster="assets/pentestkit-dashboard.webp"
-          data-sakura-poster="assets/pentestkit-cover-sakura.webp"
-          data-sakura-label="ACWA Pentest Kit cover video in the Sakura theme: recon, audit, and harden in one local workbench"
-          aria-label="ACWA Pentest Kit cover video: recon, audit, and harden in one local workbench"
-        >
-          <source
-            src="assets/pentestkit-cover.mp4"
-            data-sakura-src="assets/pentestkit-cover-sakura.mp4"
-            type="video/mp4"
-          />
-        </video>
-        <span class="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>Preview</span>
+    <article class="demo-card">
+      <a class="demo-cover" data-preview="pentestkit" data-sakura-src="assets/pentestkit-cover-sakura.mp4" href="assets/pentestkit-cover.mp4" aria-label="Preview ACWA Pentest Kit">
+        <img src="assets/pentestkit-dashboard.webp" data-sakura-poster="assets/pentestkit-cover-sakura.webp" width="1280" height="720" style="max-width:100%;height:auto" alt="ACWA Pentest Kit screenshot" loading="lazy" />
+        <span class="watch"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z" fill="currentColor"/></svg>Watch demo</span>
       </a>
       <span class="tool-tag">Windows &middot; All-in-One</span>
       <h3>ACWA Pentest Kit</h3>
@@ -650,7 +613,7 @@
       <a class="viewer-original" target="_blank" rel="noopener noreferrer">Open original ↗</a>
     </div>
   </dialog>
-  <script type="module" src="tools.js"></script>
+  <script defer src="tool-gallery.v2.js"></script>
 </section>
 <!-- Tools page Ends -->
 
@@ -726,7 +689,7 @@
       referrerpolicy="no-referrer"
     ></script>
 
-    <script src="main.js"></script>
+    <script src="main.js?v=astral2"></script>
     
 
   </body>
