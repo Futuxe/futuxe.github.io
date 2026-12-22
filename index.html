@@ -39,13 +39,47 @@
 	
 	frame-ancestors 'none';
 	">
-    <title>Developer Portfolio | ACWA</title>
-    <meta
-      name="description"
-      content="ACWA (Rjewi) — developer portfolio, projects, and tools including Astral CDI, DLL Forge, Wiresniff, and the ACWA Pentest Kit security workbench."
-    />
+    <title>RJ (Rjewi) | Windows apps, web projects and games | ACWA</title>
+    <meta name="description" content="Explore RJ’s developer portfolio at ACWA. Watch Astral CDI in action, browse Windows tools, and play Emberfall, a browser RPG by Futuxe.">
+    <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+    <link rel="canonical" href="https://www.acwa.pl/">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <meta property="og:site_name" content="ACWA">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.acwa.pl/">
+    <meta property="og:title" content="RJ (Rjewi) · ACWA developer portfolio">
+    <meta property="og:description" content="Windows apps, web projects, and games by Futuxe. Watch Astral CDI in action.">
+    <meta property="og:image" content="https://www.acwa.pl/assets/astral-social.jpg">
+    <meta property="og:image:alt" content="Astral CDI dashboard by RJ, with the blue sphere and workspace controls">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.acwa.pl/#website",
+          "url": "https://www.acwa.pl/",
+          "name": "ACWA",
+          "alternateName": "Rjewi",
+          "inLanguage": "en",
+          "author": {"@id": "https://www.acwa.pl/#rj"}
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.acwa.pl/#rj",
+          "name": "RJ",
+          "alternateName": ["Rjewi", "Futuxe"],
+          "url": "https://www.acwa.pl/",
+          "sameAs": ["https://github.com/Futuxe", "https://www.youtube.com/@RjewiVFX", "https://www.instagram.com/rjewiq/"]
+        }
+      ]
+    }
+    </script>
 
-    <link rel="stylesheet" href="style.css?v=astral2" />
+    <link rel="stylesheet" href="style.css?v=portfolio3" />
     <link rel="stylesheet" href="tool-gallery.v2.css" />
     <script src="theme.js?v=astral2"></script>
 
@@ -72,10 +106,10 @@
     <!-- Home page Starts -->
 
     <header class="header">
-      <a href="#" class="logo">ACWA</a>
+      <a href="#home" class="logo">ACWA</a>
 
       <nav class="navbar" id="site-nav">
-        <a href="#home" class="active">Main Site</a>
+        <a href="#home" class="active">Home</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
         <a href="#services">Services</a>
@@ -91,6 +125,12 @@
       </nav>
 
       <div class="header-controls">
+        <button type="button" class="open-finder" id="open-finder" hidden aria-label="Search ACWA"
+          aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Search (Ctrl+K)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+        </button>
         <button
           class="theme-toggle"
           data-theme-toggle
@@ -118,29 +158,53 @@
       </div>
     </header>
 
+    <dialog id="finder" aria-labelledby="finder-title">
+      <div class="finder-head">
+        <h2 id="finder-title">Find a page or demo</h2>
+        <button type="button" aria-label="Close search">×</button>
+      </div>
+      <input type="search" autofocus placeholder="Search ACWA" aria-label="Search ACWA" autocomplete="off">
+      <nav aria-label="Search results">
+        <a href="/demos/astral-cdi/">Astral CDI <small>Video · 18 seconds</small></a>
+        <a href="#tools">Windows tools <small>All demos</small></a>
+        <a href="#preview-dllforge">DLL Forge <small>Video · 18 seconds</small></a>
+        <a href="/rpggame/">Emberfall <small>Browser game</small></a>
+        <a href="#projects">Projects <small>Portfolio</small></a>
+        <a href="#skills">Skills <small>Portfolio</small></a>
+        <a href="#education">Education <small>Portfolio</small></a>
+        <a href="#services">Services <small>Portfolio</small></a>
+        <a href="#contact">Contact RJ <small>Contact form</small></a>
+        <a href="/privacy.html">Privacy policy <small>Site</small></a>
+      </nav>
+      <p role="status" hidden>No matches. Try “Astral” or “skills”.</p>
+    </dialog>
+
     <section class="home" id="home">
       <div class="home-img">
         <img src="assets/homeimg.png" alt="" />
       </div>
 
       <div class="home-content">
-        <h1>Hi, It's <span>RJ</span></h1>
-        <h3 class="typing-text">I'm a <span class="typewriter-text"></span></h3>
+        <p class="eyebrow">Rjewi &nbsp; / &nbsp; Futuxe</p>
+        <h1>Hi, I’m <span>RJ</span></h1>
+        <h3 class="typing-text">I’m a <span class="typewriter-text">Web Developer</span></h3>
 
         <p>
-          Hey there! I'm a 16-year-old from 9th grade with a passion for coding and tech. I'm a web developer and designer who loves creating websites using HTML, CSS, and JavaScript. I also work with Batch files, Python, Assembly, and Java to build fun projects.If you have any questions feel free to ask <a href="#contact">here</a>
+          I build Windows apps, websites, and games. Watch <a href="/demos/astral-cdi/">Astral CDI</a>,
+          my desktop dashboard with a voice-reactive sphere, or <a href="/rpggame/">play Emberfall</a> in your browser.
         </p>
 
         <div class="social-icons">
-          <a href="https://github.com/Futuxe" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+          <a aria-label="GitHub" href="https://github.com/Futuxe" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
 
-          <a href="https://www.youtube.com/@RjewiVFX" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
+          <a aria-label="YouTube" href="https://www.youtube.com/@RjewiVFX" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i></a>
 
-          <a href="https://www.instagram.com/rjewiq/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+          <a aria-label="Instagram" href="https://www.instagram.com/rjewiq/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
         </div>
 
         <div class="home-actions">
-          <a href="#contact" class="btn hire-me">Hire Me</a>
+          <a href="#tools" class="btn primary">Explore tools</a>
+          <a href="#contact" class="btn">Contact me</a>
           <a
             href="https://donate.acwa.pl/"
             class="btn donate-me"
@@ -465,12 +529,12 @@
         <summary>Features</summary>
         <ul class="tool-features">
           <li>Tiled and floating dashboard layouts</li>
-          <li>Command palette and session activity</li>
+          <li>Quick status, typed commands, and local read-aloud</li>
           <li>Optional push to talk with local audio visualization</li>
         </ul>
       </details>
       <div class="tool-actions">
-        <a class="tool-install" href="assets/astral-cover.mp4" target="_blank" rel="noopener">Open MP4</a>
+        <a class="tool-install" href="/demos/astral-cdi/">Video &amp; chapters</a>
         <a class="tool-install secondary" href="https://github.com/Futuxe/astral-cdi" target="_blank" rel="noopener noreferrer">Source</a>
       </div>
     </article>
@@ -623,16 +687,16 @@
 
   <form id="contact-form">
     <div class="input-box">
-      <input type="text" id="full-name" placeholder="Full-Name" required />
-      <input type="email" id="email" placeholder="Email" required />
+      <input type="text" id="full-name" placeholder="Full name" aria-label="Full name" autocomplete="name" required />
+      <input type="email" id="email" placeholder="Email" aria-label="Email" autocomplete="email" required />
     </div>
 
     <div class="input-box">
-      <input type="number" id="phone" placeholder="Phone-Number" required />
-      <input type="text" id="subject" placeholder="Subject" required />
+      <input type="tel" id="phone" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" required />
+      <input type="text" id="subject" placeholder="Subject" aria-label="Subject" required />
     </div>
 
-    <textarea id="message" placeholder="Your-Message" required></textarea>
+    <textarea id="message" placeholder="Your message" aria-label="Your message" required></textarea>
     <input type="submit" value="Send Message" class="btn" />
   </form>
 </section>
@@ -645,13 +709,13 @@
 
     <footer class="footer">
         <div class="social">
-          <a href="https://github.com/Futuxe" target="_blank" rel="noopener noreferrer">
+          <a aria-label="GitHub" href="https://github.com/Futuxe" target="_blank" rel="noopener noreferrer">
             <i class="bx bxl-github"></i>
           </a>
-          <a href="https://www.instagram.com/rjewiq/" target="_blank" rel="noopener noreferrer">
+          <a aria-label="Instagram" href="https://www.instagram.com/rjewiq/" target="_blank" rel="noopener noreferrer">
             <i class="bx bxl-instagram"></i>
           </a>
-          <a href="https://www.youtube.com/@RjewiVFX" target="_blank" rel="noopener noreferrer">
+          <a aria-label="YouTube" href="https://www.youtube.com/@RjewiVFX" target="_blank" rel="noopener noreferrer">
             <i class="bx bxl-youtube"></i>
           </a>
 
@@ -689,7 +753,7 @@
       referrerpolicy="no-referrer"
     ></script>
 
-    <script src="main.js?v=astral2"></script>
+    <script src="main.js?v=portfolio3"></script>
     
 
   </body>

@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.acwa.pl/</loc>
+  </url>
+  <url>
+    <loc>https://www.acwa.pl/demos/astral-cdi/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://www.acwa.pl/assets/astral-social.jpg</video:thumbnail_loc>
+      <video:title>Astral CDI for Windows — Ion blue and Sakura</video:title>
+      <video:description>Watch the Astral CDI desktop dashboard switch from a tiled Focus workspace to a floating Studio layout.</video:description>
+      <video:content_loc>https://www.acwa.pl/assets/astral-cover.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+    </video:video>
   </url>
   <url>
     <loc>https://www.acwa.pl/privacy.html</loc>
   </url>
   <url>
     <loc>https://www.acwa.pl/rpggame/</loc>
-  </url>
-  <url>
-    <loc>https://keys.acwa.pl/</loc>
   </url>
 </urlset>
