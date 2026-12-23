@@ -10,4 +10,4 @@ This repository contains the website files, styles, scripts, and project showcas
 
 ## License
 
-All rights reserved. The source is available for educational viewing only. Copying, modifying, redistributing, publishing, or commercial use requires permission from the copyright holder. See [LICENSE](LICENSE) for details.
+All rights reserved. The source is available for educational VIEWING ONLY. Copying, modifying, redistributing, publishing, or commercial use requires permission from the copyright holder. See [LICENSE](LICENSE) for details.
